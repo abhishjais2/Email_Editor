@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: mailforge-api
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/mailforge?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: ${DB_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+
+server:
+  port: 8080
+
+# CORS — allow frontend dev server
+app:
+  cors:
+    allowed-origins: http://localhost:3000

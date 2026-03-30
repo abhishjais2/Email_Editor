@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MailForge — Email Template Editor</title>
+  <meta name="description" content="Drag-and-drop email template editor with variable support and responsive HTML generation.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ══════════ TOP BAR ══════════ -->
+<div id="topbar">
+  <div class="logo">Mail<span>Forge</span></div>
+  <div class="topbar-sep"></div>
+  <div class="topbar-fields">
+    <input id="tpl-name" class="topbar-field name" type="text" value="Welcome Email" placeholder="Template name…" />
+    <input id="tpl-subject" class="topbar-field subject" type="text" value="" placeholder="Subject line…" />
+  </div>
+  <div class="topbar-sep"></div>
+  <div class="topbar-actions">
+    <div class="view-toggle">
+      <button class="view-toggle-btn active" data-mode="edit" onclick="setViewMode('edit')">✏️ Editor</button>
+      <button class="view-toggle-btn" data-mode="html" onclick="setViewMode('html')">🔤 HTML</button>
+    </div>
+    <div id="save-indicator"><div class="dot"></div><span>Ready</span></div>
+    <button class="btn" onclick="showPreviewModal()">👁 Preview</button>
+    <button class="btn" onclick="showLoadModal()">📁 Load</button>
+    <button class="btn btn-primary" onclick="saveTemplate()">💾 Save</button>
+  </div>
+</div>
+
+<!-- ══════════ WORKSPACE ══════════ -->
+<div id="workspace">
+
+  <!-- ── LEFT SIDEBAR ── -->
+  <div id="sidebar">
+    <div class="sidebar-tabs">
+      <div class="sidebar-tab active" onclick="switchTab('blocks',this)">Blocks</div>
+      <div class="sidebar-tab" onclick="switchTab('templates',this)">Templates</div>
+      <div class="sidebar-tab" onclick="switchTab('vars',this)">Variables</div>
+    </div>
+    <div class="sidebar-body">
+
+      <!-- Blocks Tab -->
+      <div id="tab-blocks">
+        <div class="palette-section">Layout</div>
+        <div class="palette-item" draggable="true" data-type="header" ondragstart="onPaletteDragStart(event)">
+          <span class="palette-icon">🏷️</span>
+          <div><div class="palette-name">Header</div><div class="palette-desc">Logo / brand bar</div></div>
+        </div>
+        <div class="palette-item" draggable="true" data-type="hero" ondragstart="onPaletteDragStart(event)">
+          <span class="palette-icon">🌟</span>
+          <div><div class="palette-name">Hero</div><div class="palette-desc">Headline + CTA button</div></div>
+        </div>
+        <div class="palette-item" draggable="true" data-type="footer" ondragstart="onPaletteDragStart(event)">
+          <span class="palette-icon">🔻</span>
+          <div><div class="palette-name">Footer</div><div class="palette-desc">Company info + unsubscribe</div></div>
+        </div>
+
+        <div class="palette-section">Content</div>
+        <div class="palette-item" draggable="true" data-type="text" ondragstart="onPaletteDragStart(event)">
+          <span class="palette-icon">📝</span>
+          <div><div class="palette-name">Text Block</div><div class="palette-desc">Paragraph content</div></div>
+        </div>
+        <div class="palette-item" draggable="true" data-type="button" ondragstart="onPaletteDragStart(event)">
+          <span class="palette-icon">🔘</span>
+          <div><div class="palette-name">Button</div><div class="palette-desc">Call-to-action link</div></div>
+        </div>
+        <div class="palette-item" draggable="true" data-type="image" ondragstart="onPaletteDragStart(event)">
+          <span class="palette-icon">🖼️</span>
+          <div><div class="palette-name">Image</div><div class="palette-desc">Full-width image</div></div>
+        </div>
+
+        <div class="palette-section">Structure</div>
+        <div class="palette-item" draggable="true" data-type="divider" ondragstart="onPaletteDragStart(event)">
+          <span class="palette-icon">➖</span>
+          <div><div class="palette-name">Divider</div><div class="palette-desc">Horizontal line</div></div>
+        </div>
+        <div class="palette-item" draggable="true" data-type="spacer" ondragstart="onPaletteDragStart(event)">
+          <span class="palette-icon">↕️</span>
+          <div><div class="palette-name">Spacer</div><div class="palette-desc">Vertical spacing</div></div>
+        </div>
+      </div>
+
+      <!-- Templates Tab -->
+      <div id="tab-templates" style="display:none">
+        <div class="palette-section">Saved Templates</div>
+        <div id="tpl-list"><p style="color:var(--text3);font-size:11px;padding:6px">Click to load templates…</p></div>
+      </div>
+
+      <!-- Variables Tab -->
+      <div id="tab-vars" style="display:none">
+        <div class="palette-section">Dynamic Variables</div>
+        <p style="color:var(--text3);font-size:11px;padding:4px 2px 10px;line-height:1.6">
+          <strong>Drag</strong> a variable into any text field in the inspector, or <strong>click</strong> to copy.
+        </p>
+        <div id="var-list"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── CANVAS (Visual Editor) ── -->
+  <div id="canvas-area">
+    <div class="device-toggle">
+      <button class="device-btn active" onclick="setDeviceWidth(620,this)" title="Desktop">🖥️</button>
+      <button class="device-btn" onclick="setDeviceWidth(375,this)" title="Mobile">📱</button>
+    </div>
+    <div id="email-canvas" ondragover="canvasDragOver(event)" ondrop="canvasDrop(event)">
+      <div class="canvas-empty">
+        <div class="icon">✉️</div>
+        <div class="title">Your canvas is empty</div>
+        <div class="desc">Drag blocks from the left panel to start building your email template.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── HTML CODE EDITOR ── -->
+  <div id="html-editor-wrap">
+    <div id="html-editor-toolbar">
+      <span class="label">📄 RAW HTML</span>
+      <div style="flex:1"></div>
+      <button class="btn" onclick="copyHTML()" style="font-size:10px">📋 Copy HTML</button>
+    </div>
+    <textarea id="html-editor" spellcheck="false" placeholder="HTML will appear here when you add blocks in the Editor view…"></textarea>
+  </div>
+
+  <!-- ── RIGHT INSPECTOR ── -->
+  <div id="inspector">
+    <div id="inspector-head">
+      <h3>Properties</h3>
+      <span id="type-badge" class="type-badge" style="display:none"></span>
+    </div>
+    <div id="inspector-body">
+      <div id="inspector-empty" class="inspector-empty">
+        <div class="icon">🎨</div>
+        <p>Select a block on the canvas to edit its properties.</p>
+      </div>
+      <div id="inspector-fields" style="display:none"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- SCRIPTS -->
+<script src="editor.js"></script>
+<script src="editor-ui.js"></script>
+</body>
+</html>

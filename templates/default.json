@@ -1,0 +1,60 @@
+{
+  "id": "default",
+  "name": "Welcome Email",
+  "subject": "Welcome to {companyName}!",
+  "updatedAt": "2026-03-29T13:15:38.029Z",
+  "blocks": [
+    {
+      "id": "b1",
+      "type": "header",
+      "content": {
+        "logoText": "{companyName}",
+        "backgroundColor": "#1a1a2e"
+      }
+    },
+    {
+      "id": "b2",
+      "type": "hero",
+      "content": {
+        "headline": "Welcome, {firstName}!",
+        "subheadline": "We are thrilled to have you on board.",
+        "backgroundColor": "#16213e",
+        "textColor": "#ffffff",
+        "buttonText": "Get Started",
+        "buttonUrl": "{confirmationURL}",
+        "buttonColor": "#e94560"
+      }
+    },
+    {
+      "id": "b3",
+      "type": "text",
+      "content": {
+        "body": "Hi {firstName},\n\nThank you for joining us. Your account has been created and is ready to use.\n\nIf you have any questions, reach out to {adminName} or our support team.",
+        "backgroundColor": "#ffffff",
+        "textColor": "#333333",
+        "padding": "40"
+      }
+    },
+    {
+      "id": "b4",
+      "type": "button",
+      "content": {
+        "text": "Confirm Your Email",
+        "url": "{confirmationURL}",
+        "backgroundColor": "#ffffff",
+        "buttonColor": "#e94560",
+        "textColor": "#ffffff"
+      }
+    },
+    {
+      "id": "b5",
+      "type": "footer",
+      "content": {
+        "companyName": "{companyName}",
+        "footerText": "You received this email because you signed up.",
+        "backgroundColor": "#1a1a2e",
+        "textColor": "#aaaaaa"
+      }
+    }
+  ]
+}
