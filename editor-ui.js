@@ -195,11 +195,16 @@ function showPreviewModal() {
 }
 
 function openPreview() {
-  closeModal();
-  let html = generateEmailHTML(state.blocks);
+  // Collect variable values BEFORE closing the modal (inputs are inside the modal DOM)
+  const replacements = {};
   document.querySelectorAll('.ph-fill-input').forEach(el => {
     const key = el.id.replace('pf-', '');
-    if (el.value) html = html.replace(new RegExp('\\{' + key + '\\}', 'g'), el.value);
+    if (el.value) replacements[key] = el.value;
+  });
+  closeModal();
+  let html = generateEmailHTML(state.blocks);
+  Object.keys(replacements).forEach(key => {
+    html = html.replace(new RegExp('\\{' + key + '\\}', 'g'), replacements[key]);
   });
   const w = window.open('', '_blank');
   w.document.write(html);

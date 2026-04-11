@@ -6,6 +6,92 @@
   <title>MailForge — Email Template Editor</title>
   <meta name="description" content="Drag-and-drop email template editor with variable support and responsive HTML generation.">
   <link rel="stylesheet" href="styles.css">
+
+  <!-- ═══════════════════════════════════════════════════════
+       THEME SWITCHING
+       ═══════════════════════════════════════════════════════
+       To switch themes: Comment out ONE section and uncomment the OTHER.
+       Only ONE theme should be active at a time.
+  ═══════════════════════════════════════════════════════ -->
+
+  <!-- ── LIGHT THEME (uncomment to activate) ── -->
+  <!--
+  <style id="theme-light">
+    :root {
+      --bg: #f0f2f5;
+      --surface: #ffffff;
+      --surface2: #f8f9fa;
+      --surface3: #eef0f3;
+      --surface4: #e4e7ec;
+      --border: #d1d5db;
+      --border-glow: rgba(79, 70, 229, 0.2);
+      --accent: #e94560;
+      --accent-hover: #d63851;
+      --accent2: #6d5cbf;
+      --accent2-glow: rgba(109, 92, 191, 0.2);
+      --accent3: #3b82f6;
+      --text: #1f2937;
+      --text2: #6b7280;
+      --text3: #9ca3af;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --sidebar-w: 272px;
+      --inspector-w: 296px;
+      --topbar-h: 54px;
+      --radius: 8px;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .logo span { background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    #canvas-area { background: #e8ecf1; background-image: radial-gradient(circle, rgba(180,180,200,0.3) 1px, transparent 1px); background-size: 20px 20px; }
+    #canvas-area::-webkit-scrollbar-track { background: rgba(200,200,220,0.3); }
+    #canvas-area::-webkit-scrollbar-thumb { background: #b0b5c0; border: 2px solid #e8ecf1; }
+    #canvas-area::-webkit-scrollbar-thumb:hover { background: #8a90a0; }
+    #email-canvas { box-shadow: 0 4px 40px rgba(0,0,0,0.1), 0 0 0 1px rgba(0,0,0,0.05); }
+    #html-editor-wrap { background: #f8f9fa; }
+    #html-editor { background: #fafbfc; color: #374151; }
+    .palette-item:hover { border-color: var(--accent2); background: #f0edff; }
+    .var-chip:hover { background: var(--accent2); color: #fff; }
+    .block-btn.grip { background: rgba(109, 92, 191, 0.85); }
+    .block-btn.up, .block-btn.down { background: rgba(30, 30, 60, 0.7); color: #eee; }
+    .block-btn.del { background: rgba(233, 69, 96, 0.85); }
+    .canvas-empty .icon { opacity: 0.35; }
+    .canvas-empty .title { color: #555; }
+    .canvas-empty .desc { color: #777; }
+    #toast { background: #fff; border: 1px solid var(--border); color: var(--text); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+    #toast.success { border-color: var(--success); color: var(--success); }
+    #toast.error { border-color: var(--accent); color: var(--accent); }
+    .modal { background: #fff; border: 1px solid var(--border); box-shadow: 0 20px 60px rgba(0,0,0,0.15); }
+  </style>
+  -->
+
+  <!-- ── DARK THEME (active) ── -->
+  <style id="theme-dark">
+    :root {
+      --bg: #0a0a1a;
+      --surface: #111125;
+      --surface2: #181832;
+      --surface3: #1f1f40;
+      --surface4: #28284a;
+      --border: #2a2a50;
+      --border-glow: rgba(124,92,191,0.25);
+      --accent: #e94560;
+      --accent-hover: #d63851;
+      --accent2: #7c5cbf;
+      --accent2-glow: rgba(124,92,191,0.3);
+      --accent3: #4facfe;
+      --text: #e8e8f8;
+      --text2: #9898c0;
+      --text3: #5a5a80;
+      --success: #2ed573;
+      --warning: #ffa502;
+      --sidebar-w: 272px;
+      --inspector-w: 296px;
+      --topbar-h: 54px;
+      --radius: 8px;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+  </style>
+
 </head>
 <body>
 
@@ -14,7 +100,7 @@
   <div class="logo">Mail<span>Forge</span></div>
   <div class="topbar-sep"></div>
   <div class="topbar-fields">
-    <input id="tpl-name" class="topbar-field name" type="text" value="Welcome Email" placeholder="Template name…" />
+    <input id="tpl-name" class="topbar-field name" type="text" value="Untitled Template" placeholder="Template name…" />
     <input id="tpl-subject" class="topbar-field subject" type="text" value="" placeholder="Subject line…" />
   </div>
   <div class="topbar-sep"></div>

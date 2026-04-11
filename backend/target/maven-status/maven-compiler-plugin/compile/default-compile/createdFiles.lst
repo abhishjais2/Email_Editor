@@ -1,0 +1,9 @@
+com\inventrik\common\util\email\EmailEditorApplication.class
+com\inventrik\common\util\email\model\EmailTemplate.class
+com\inventrik\common\util\email\controller\IndexEmailTemplateController.class
+com\inventrik\common\util\email\controller\TemplateController.class
+com\inventrik\common\util\email\model\EmailTemplatePK.class
+com\inventrik\common\util\email\config\WebConfig$1.class
+com\inventrik\common\util\email\repository\EmailTemplateRepository.class
+com\inventrik\common\util\email\service\EmailTemplateService.class
+com\inventrik\common\util\email\config\WebConfig.class

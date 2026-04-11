@@ -33,14 +33,14 @@ const state = {
 function createBlock(type) {
   const id = 'blk-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
   const defs = {
-    header:  { logoText: '{companyName}', backgroundColor: '#1a1a2e' },
-    text:    { body: 'Hi {firstName},\n\nYour message here.', backgroundColor: '#ffffff', textColor: '#333333', padding: '40' },
-    image:   { src: 'https://placehold.co/600x200/e8e8f0/999?text=Your+Image', alt: 'Image', link: '', backgroundColor: '#ffffff', renderMode: 'img' },
-    button:  { text: 'Click Here', url: '{confirmationURL}', backgroundColor: '#ffffff', buttonColor: '#e94560', textColor: '#ffffff', borderRadius: '4' },
-    footer:  { companyName: '{companyName}', footerText: 'You received this because you signed up.', backgroundColor: '#1a1a2e', textColor: '#aaaaaa' },
-    spacer:  { height: '32', backgroundColor: '#ffffff' },
+    header: { logoText: '{companyName}', backgroundColor: '#1a1a2e' },
+    text: { body: 'Hi {firstName},\n\nYour message here.', backgroundColor: '#ffffff', textColor: '#333333', padding: '40' },
+    image: { src: 'https://placehold.co/600x200/e8e8f0/999?text=Your+Image', alt: 'Image', link: '', backgroundColor: '#ffffff', renderMode: 'img' },
+    button: { text: 'Click Here', url: '{confirmationURL}', backgroundColor: '#ffffff', buttonColor: '#e94560', textColor: '#ffffff', borderRadius: '4' },
+    footer: { companyName: '{companyName}', footerText: 'You received this because you signed up.', backgroundColor: '#1a1a2e', textColor: '#aaaaaa' },
+    spacer: { height: '32', backgroundColor: '#ffffff' },
     divider: { color: '#e0e0e0', thickness: '1', padding: '20' },
-    hero:    { headline: 'Hello, {firstName}!', subheadline: 'Welcome to our platform.', backgroundColor: '#16213e', textColor: '#ffffff', buttonText: 'Get Started', buttonUrl: '{confirmationURL}', buttonColor: '#e94560' },
+    hero: { headline: 'Hello, {firstName}!', subheadline: 'Welcome to our platform.', backgroundColor: '#16213e', textColor: '#ffffff', buttonText: 'Get Started', buttonUrl: '{confirmationURL}', buttonColor: '#e94560' },
   };
   return { id, type, content: { ...(defs[type] || {}) } };
 }
@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('tpl-name').addEventListener('input', e => { state.templateName = e.target.value; markDirty(); });
   document.getElementById('tpl-subject').addEventListener('input', e => { state.templateSubject = e.target.value; markDirty(); });
   document.addEventListener('keydown', e => {
-    if ((e.key === 'Delete' || e.key === 'Backspace') && state.selectedBlockId && !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) {
+    if ((e.key === 'Delete' || e.key === 'Backspace') && state.selectedBlockId && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
       deleteBlock(state.selectedBlockId); e.preventDefault();
     }
     if ((e.metaKey || e.ctrlKey) && e.key === 's') { e.preventDefault(); saveTemplate(); }
@@ -152,14 +152,14 @@ function renderBlockPreview(block) {
   const c = block.content;
   const hv = s => highlightVars(s || '');
   switch (block.type) {
-    case 'header': return `<table width="100%" cellpadding="0" cellspacing="0" style="background:${c.backgroundColor||'#1a1a2e'}"><tr><td style="padding:14px 28px"><span style="color:#fff;font-size:18px;font-weight:700;font-family:sans-serif">${hv(c.logoText||'Logo')}</span></td></tr></table>`;
-    case 'hero': return `<table width="100%" cellpadding="0" cellspacing="0" style="background:${c.backgroundColor||'#16213e'}"><tr><td style="padding:44px 36px;text-align:center"><h1 style="color:${c.textColor||'#fff'};font-size:28px;font-weight:700;margin:0 0 10px;font-family:sans-serif">${hv(c.headline)}</h1><p style="color:${c.textColor||'#fff'};opacity:0.7;font-size:14px;margin:0 0 24px;font-family:sans-serif">${hv(c.subheadline)}</p><a style="display:inline-block;background:${c.buttonColor||'#e94560'};color:#fff;padding:11px 28px;border-radius:4px;text-decoration:none;font-weight:600;font-family:sans-serif;font-size:13px">${hv(c.buttonText)}</a></td></tr></table>`;
-    case 'text': return `<table width="100%" cellpadding="0" cellspacing="0" style="background:${c.backgroundColor||'#fff'}"><tr><td style="padding:${c.padding||'40'}px;color:${c.textColor||'#333'};font-size:14px;line-height:1.7;font-family:sans-serif;white-space:pre-wrap">${hv(c.body)}</td></tr></table>`;
-    case 'button': return `<table width="100%" cellpadding="0" cellspacing="0" style="background:${c.backgroundColor||'#fff'}"><tr><td style="padding:24px;text-align:center"><a style="display:inline-block;background:${c.buttonColor||'#e94560'};color:${c.textColor||'#fff'};padding:12px 36px;border-radius:${c.borderRadius||'4'}px;text-decoration:none;font-weight:700;font-family:sans-serif;font-size:14px">${hv(c.text)}</a></td></tr></table>`;
-    case 'image': return `<table width="100%" cellpadding="0" cellspacing="0" style="background:${c.backgroundColor||'#fff'}"><tr><td style="padding:0;text-align:center">${c.renderMode === 'bg' ? `<div style="background-image:url(${c.src});background-size:cover;background-position:center;height:200px"></div>` : `<img src="${c.src||''}" alt="${c.alt||''}" style="max-width:100%;height:auto;display:block;margin:0 auto" onerror="this.outerHTML='<div style=\\'background:#e8e8f0;height:140px;display:flex;align-items:center;justify-content:center;color:#999;font-size:13px;font-family:sans-serif\\'>🖼️ ${c.alt||'Image'}</div>'">`}</td></tr></table>`;
-    case 'divider': return `<table width="100%" cellpadding="0" cellspacing="0" style="background:#fff"><tr><td style="padding:${c.padding||'20'}px 40px"><hr style="border:none;border-top:${c.thickness||'1'}px solid ${c.color||'#e0e0e0'};margin:0"/></td></tr></table>`;
-    case 'spacer': return `<div style="height:${c.height||'32'}px;background:${c.backgroundColor||'#fff'}"></div>`;
-    case 'footer': return `<table width="100%" cellpadding="0" cellspacing="0" style="background:${c.backgroundColor||'#1a1a2e'}"><tr><td style="padding:24px 36px;text-align:center"><p style="color:#fff;font-weight:600;font-size:13px;margin:0 0 4px;font-family:sans-serif">${hv(c.companyName)}</p><p style="color:${c.textColor||'#aaa'};font-size:11px;margin:0 0 6px;font-family:sans-serif;line-height:1.5">${hv(c.footerText)}</p><p style="margin:0;font-size:10px"><a style="color:#e94560;text-decoration:none;font-family:sans-serif">Unsubscribe</a></p></td></tr></table>`;
+    case 'header': return `<table width="100%" cellpadding="0" cellspacing="0" style="background:${c.backgroundColor || '#1a1a2e'}"><tr><td style="padding:14px 28px"><span style="color:#fff;font-size:18px;font-weight:700;font-family:sans-serif">${hv(c.logoText || 'Logo')}</span></td></tr></table>`;
+    case 'hero': return `<table width="100%" cellpadding="0" cellspacing="0" style="background:${c.backgroundColor || '#16213e'}"><tr><td style="padding:44px 36px;text-align:center"><h1 style="color:${c.textColor || '#fff'};font-size:28px;font-weight:700;margin:0 0 10px;font-family:sans-serif">${hv(c.headline)}</h1><p style="color:${c.textColor || '#fff'};opacity:0.7;font-size:14px;margin:0 0 24px;font-family:sans-serif">${hv(c.subheadline)}</p><a style="display:inline-block;background:${c.buttonColor || '#e94560'};color:#fff;padding:11px 28px;border-radius:4px;text-decoration:none;font-weight:600;font-family:sans-serif;font-size:13px">${hv(c.buttonText)}</a></td></tr></table>`;
+    case 'text': return `<table width="100%" cellpadding="0" cellspacing="0" style="background:${c.backgroundColor || '#fff'}"><tr><td style="padding:${c.padding || '40'}px;color:${c.textColor || '#333'};font-size:14px;line-height:1.7;font-family:sans-serif;white-space:pre-wrap">${hv(c.body)}</td></tr></table>`;
+    case 'button': return `<table width="100%" cellpadding="0" cellspacing="0" style="background:${c.backgroundColor || '#fff'}"><tr><td style="padding:24px;text-align:center"><a style="display:inline-block;background:${c.buttonColor || '#e94560'};color:${c.textColor || '#fff'};padding:12px 36px;border-radius:${c.borderRadius || '4'}px;text-decoration:none;font-weight:700;font-family:sans-serif;font-size:14px">${hv(c.text)}</a></td></tr></table>`;
+    case 'image': return `<table width="100%" cellpadding="0" cellspacing="0" style="background:${c.backgroundColor || '#fff'}"><tr><td style="padding:0;text-align:center">${c.renderMode === 'bg' ? `<div style="background-image:url(${c.src});background-size:cover;background-position:center;height:200px"></div>` : `<img src="${c.src || ''}" alt="${c.alt || ''}" style="max-width:100%;height:auto;display:block;margin:0 auto" onerror="this.outerHTML='<div style=\\'background:#e8e8f0;height:140px;display:flex;align-items:center;justify-content:center;color:#999;font-size:13px;font-family:sans-serif\\'>🖼️ ${c.alt || 'Image'}</div>'">`}</td></tr></table>`;
+    case 'divider': return `<table width="100%" cellpadding="0" cellspacing="0" style="background:#fff"><tr><td style="padding:${c.padding || '20'}px 40px"><hr style="border:none;border-top:${c.thickness || '1'}px solid ${c.color || '#e0e0e0'};margin:0"/></td></tr></table>`;
+    case 'spacer': return `<div style="height:${c.height || '32'}px;background:${c.backgroundColor || '#fff'}"></div>`;
+    case 'footer': return `<table width="100%" cellpadding="0" cellspacing="0" style="background:${c.backgroundColor || '#1a1a2e'}"><tr><td style="padding:24px 36px;text-align:center"><p style="color:#fff;font-weight:600;font-size:13px;margin:0 0 4px;font-family:sans-serif">${hv(c.companyName)}</p><p style="color:${c.textColor || '#aaa'};font-size:11px;margin:0 0 6px;font-family:sans-serif;line-height:1.5">${hv(c.footerText)}</p><p style="margin:0;font-size:10px"><a style="color:#e94560;text-decoration:none;font-family:sans-serif">Unsubscribe</a></p></td></tr></table>`;
     default: return `<div style="padding:16px;background:#f0f0f0;color:#999;text-align:center;font-family:sans-serif">${block.type}</div>`;
   }
 }

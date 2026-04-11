@@ -1,33 +1,11 @@
 /* ============================================
    MAILFORGE — Design System & Styles
+   ============================================
+   Theme variables (:root) are defined in index.html
+   — switch themes by commenting/uncommenting style blocks there.
    ============================================ */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-
-:root {
-  --bg: #0a0a1a;
-  --surface: #111125;
-  --surface2: #181832;
-  --surface3: #1f1f40;
-  --surface4: #28284a;
-  --border: #2a2a50;
-  --border-glow: rgba(124, 92, 191, 0.25);
-  --accent: #e94560;
-  --accent-hover: #d63851;
-  --accent2: #7c5cbf;
-  --accent2-glow: rgba(124, 92, 191, 0.3);
-  --accent3: #4facfe;
-  --text: #e8e8f8;
-  --text2: #9898c0;
-  --text3: #5a5a80;
-  --success: #2ed573;
-  --warning: #ffa502;
-  --sidebar-w: 272px;
-  --inspector-w: 296px;
-  --topbar-h: 54px;
-  --radius: 8px;
-  --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-}
 
 *,
 *::before,
@@ -76,6 +54,7 @@ body {
 .logo span {
   background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
@@ -414,9 +393,7 @@ body {
 #canvas-area {
   flex: 1;
   min-height: 0;
-  /* critical: allows flex child to scroll */
   overflow-y: scroll;
-  /* always show scrollbar */
   background: #12122a;
   background-image: radial-gradient(circle, rgba(42, 42, 80, 0.5) 1px, transparent 1px);
   background-size: 20px 20px;
@@ -424,7 +401,6 @@ body {
   flex-direction: column;
   align-items: center;
   padding: 28px 16px 60px;
-  /* extra bottom padding for scroll breathing room */
 }
 
 #canvas-area::-webkit-scrollbar {
@@ -453,7 +429,6 @@ body {
   box-shadow: 0 4px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05);
   position: relative;
   flex-shrink: 0;
-  /* prevent flex from squishing the canvas */
 }
 
 /* Device width toggle */
@@ -565,7 +540,6 @@ body {
   letter-spacing: 0.5px;
 }
 
-/* When a drag operation is happening, expand all drop zones so user can see targets */
 #email-canvas.drag-active .drop-zone {
   height: 28px;
   border: 2px dashed rgba(233, 69, 96, 0.2);
@@ -596,7 +570,6 @@ body {
   transition: all 0.2s;
 }
 
-/* When drag-active, the whole empty canvas becomes a drop target */
 #email-canvas.drag-active .canvas-empty {
   border: 2px dashed rgba(233, 69, 96, 0.4);
   background: rgba(233, 69, 96, 0.04);

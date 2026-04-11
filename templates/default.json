@@ -1,23 +1,35 @@
 {
   "id": "default",
   "name": "Welcome Email",
-  "subject": "Welcome to {companyName}!",
-  "updatedAt": "2026-03-29T13:15:38.029Z",
+  "subject": "",
   "blocks": [
     {
-      "id": "b1",
-      "type": "header",
+      "id": "blk-1775054451291-ezhv",
+      "type": "text",
       "content": {
-        "logoText": "{companyName}",
-        "backgroundColor": "#1a1a2e"
+        "body": "Hi {firstName},\n\nYour message here.",
+        "backgroundColor": "#ffffff",
+        "textColor": "#333333",
+        "padding": "40"
       }
     },
     {
-      "id": "b2",
+      "id": "blk-1775054455636-hrhd",
+      "type": "image",
+      "content": {
+        "src": "https://placehold.co/600x200/e8e8f0/999?text=Your+Image",
+        "alt": "Image",
+        "link": "",
+        "backgroundColor": "#ffffff",
+        "renderMode": "img"
+      }
+    },
+    {
+      "id": "blk-1775054504634-2vyr",
       "type": "hero",
       "content": {
-        "headline": "Welcome, {firstName}!",
-        "subheadline": "We are thrilled to have you on board.",
+        "headline": "Hello, {firstName}!",
+        "subheadline": "Welcome to our platform.",
         "backgroundColor": "#16213e",
         "textColor": "#ffffff",
         "buttonText": "Get Started",
@@ -26,35 +38,43 @@
       }
     },
     {
-      "id": "b3",
+      "id": "blk-1775054452923-ss8d",
+      "type": "button",
+      "content": {
+        "text": "Click Here",
+        "url": "{confirmationURL}",
+        "backgroundColor": "#ffffff",
+        "buttonColor": "#e94560",
+        "textColor": "#ffffff",
+        "borderRadius": "4"
+      }
+    },
+    {
+      "id": "blk-1775054458313-pbiv",
       "type": "text",
       "content": {
-        "body": "Hi {firstName},\n\nThank you for joining us. Your account has been created and is ready to use.\n\nIf you have any questions, reach out to {adminName} or our support team.",
+        "body": "Hi {firstName},\n\nYour message here.",
         "backgroundColor": "#ffffff",
         "textColor": "#333333",
         "padding": "40"
       }
     },
     {
-      "id": "b4",
-      "type": "button",
-      "content": {
-        "text": "Confirm Your Email",
-        "url": "{confirmationURL}",
-        "backgroundColor": "#ffffff",
-        "buttonColor": "#e94560",
-        "textColor": "#ffffff"
-      }
-    },
-    {
-      "id": "b5",
+      "id": "blk-1775054497891-myjz",
       "type": "footer",
       "content": {
         "companyName": "{companyName}",
-        "footerText": "You received this email because you signed up.",
+        "footerText": "You received this because you signed up.",
         "backgroundColor": "#1a1a2e",
         "textColor": "#aaaaaa"
       }
     }
-  ]
+  ],
+  "body": "<!DOCTYPE html>\n<html lang=\"en\" xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\" />\n  <title>Welcome Email</title>\n  <!--[if mso]><style>table{border-collapse:collapse}td{font-family:Arial,sans-serif}</style><![endif]-->\n  <style>\n    body { margin:0; padding:0; background:#f4f4f7; -webkit-text-size-adjust:100%; }\n    table { border-collapse:collapse; }\n    img { -ms-interpolation-mode:bicubic; border:0; outline:0; }\n    @media only screen and (max-width:640px) {\n      .email-container { width:100% !important; }\n      td { padding-left:16px !important; padding-right:16px !important; }\n      h1 { font-size:24px !important; }\n    }\n  </style>\n</head>\n<body style=\"margin:0;padding:0;background:#f4f4f7;font-family:Arial,Helvetica,sans-serif\">\n  <center>\n    <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background:#f4f4f7\">\n      <tr><td style=\"padding:20px 0\">\n        <table class=\"email-container\" align=\"center\" width=\"600\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background:#ffffff;border-radius:4px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.08)\">\n    <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background:#ffffff\"><tr><td style=\"padding:40px;color:#333333;font-size:15px;line-height:1.7;font-family:Arial,sans-serif\">Hi {firstName},<br><br>Your message here.</td></tr></table>\n    <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background:#ffffff\"><tr><td style=\"padding:0\"><img src=\"https://placehold.co/600x200/e8e8f0/999?text=Your+Image\" alt=\"Image\" style=\"max-width:100%;height:auto;display:block;margin:0 auto\" /></td></tr></table>\n    <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background:#16213e\"><tr><td style=\"padding:52px 40px;text-align:center\"><h1 style=\"color:#ffffff;font-size:32px;font-weight:bold;margin:0 0 14px;font-family:Arial,sans-serif\">Hello, {firstName}!</h1><p style=\"color:#ffffff;font-size:16px;margin:0 0 28px;opacity:0.8;font-family:Arial,sans-serif\">Welcome to our platform.</p><a href=\"{confirmationURL}\" style=\"display:inline-block;background:#e94560;color:#ffffff;padding:14px 36px;border-radius:4px;text-decoration:none;font-weight:bold;font-family:Arial,sans-serif;font-size:15px\">Get Started</a></td></tr></table>\n    <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background:#ffffff\"><tr><td style=\"padding:28px;text-align:center\"><a href=\"{confirmationURL}\" style=\"display:inline-block;background:#e94560;color:#ffffff;padding:14px 44px;border-radius:4px;text-decoration:none;font-weight:bold;font-family:Arial,sans-serif;font-size:15px\">Click Here</a></td></tr></table>\n    <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background:#ffffff\"><tr><td style=\"padding:40px;color:#333333;font-size:15px;line-height:1.7;font-family:Arial,sans-serif\">Hi {firstName},<br><br>Your message here.</td></tr></table>\n    <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background:#1a1a2e\"><tr><td style=\"padding:28px 40px;text-align:center\"><p style=\"color:#ffffff;font-weight:bold;font-size:14px;margin:0 0 6px;font-family:Arial,sans-serif\">{companyName}</p><p style=\"color:#aaaaaa;font-size:12px;margin:0 0 8px;font-family:Arial,sans-serif;line-height:1.5\">You received this because you signed up.</p><p style=\"margin:0;font-size:11px\"><a href=\"{unsubscribeURL}\" style=\"color:#e94560;text-decoration:none;font-family:Arial,sans-serif\">Unsubscribe</a></p></td></tr></table>\n        </table>\n      </td></tr>\n    </table>\n  </center>\n</body>\n</html>",
+  "parameters": [
+    "firstName",
+    "confirmationURL",
+    "companyName"
+  ],
+  "updatedAt": "2026-04-01T14:41:49.099Z"
 }

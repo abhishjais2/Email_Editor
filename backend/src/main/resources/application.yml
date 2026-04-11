@@ -3,24 +3,28 @@ spring:
     name: mailforge-api
 
   datasource:
-    url: jdbc:mysql://localhost:3306/mailforge?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
-    username: root
-    password: ${DB_PASSWORD:root}
+    url: jdbc:mysql://localhost:3306/email_editor_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: email_user
+    password: StrongPass@123
     driver-class-name: com.mysql.cj.jdbc.Driver
 
   jpa:
     hibernate:
       ddl-auto: update
-    show-sql: false
+    show-sql: true
     properties:
       hibernate:
         dialect: org.hibernate.dialect.MySQLDialect
         format_sql: true
 
+  mvc:
+    view:
+      prefix: /WEB-INF/views/
+      suffix: .jsp
+
 server:
   port: 8080
 
-# CORS — allow frontend dev server
 app:
   cors:
-    allowed-origins: http://localhost:3000
+    allowed-origins: "*"
